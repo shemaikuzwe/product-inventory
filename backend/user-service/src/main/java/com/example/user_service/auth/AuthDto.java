@@ -6,3 +6,8 @@ record AuthDto(
         String password
 ) {
 }
+
+record LoginDto(
+        String email,
+        String password
+){}
