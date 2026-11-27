@@ -1,5 +1,6 @@
 package com.example.user_service;
 
+import com.example.user_service.auth.GoogleOAuthHandler;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -23,7 +24,7 @@ public class UserServiceApplication {
     }
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, GoogleOAuthHandler googleOAuthHandler) throws Exception {
         http.authorizeHttpRequests(auth ->
                         auth.requestMatchers("/auth/login", "/auth/signup")
                                 .permitAll()
@@ -31,6 +32,9 @@ public class UserServiceApplication {
                 ).sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .csrf(AbstractHttpConfigurer::disable)
+                .oauth2Login(oauth->oauth
+                        .successHandler(googleOAuthHandler)
+                )
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();

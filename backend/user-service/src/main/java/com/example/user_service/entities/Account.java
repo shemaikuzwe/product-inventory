@@ -25,11 +25,13 @@ public class Account {
 
     private String password;
 
+    private  String accountId;
 
-    public Account(String provider, String password, UUID userId) {
+    public Account(String provider, String password, UUID userId,String accountId) {
         this.provider = provider;
         this.password = password;
         this.userId = userId;
+        this.accountId=accountId;
     }
 
 }
