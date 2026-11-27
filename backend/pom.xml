@@ -18,7 +18,7 @@
 
     <modules>
 <!--        <module>shared</module>-->
-<!--        <module>user-service</module>-->
+        <module>user-service</module>
         <module>notification-service</module>
         <module>notification-service</module>
         <module>api-gateway</module>
