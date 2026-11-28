@@ -11,6 +11,6 @@ import java.util.UUID;
 
 @Repository
 public  interface  UserRepository extends JpaRepository<User, UUID> {
-    @EntityGraph(attributePaths = {"accounts"})
+    @EntityGraph(attributePaths = "accounts")
     Optional<User> findByEmail(String email);
 }

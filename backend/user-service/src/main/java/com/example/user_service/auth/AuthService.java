@@ -7,6 +7,7 @@ import com.example.user_service.interfaces.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -32,21 +33,23 @@ class AuthService {
     private final AuthenticationManager authenticationManager;
 
     @Transactional
-    User signup(AuthDto authDto,HttpServletRequest request) {
+    User signup(AuthDto authDto, HttpServletRequest request) {
         if (this.userRepository.findByEmail(authDto.email()).isPresent())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "email already exists");
         User user = this.userRepository.save(new User(authDto.name(), authDto.email()));
         String hashedPassword = this.passwordEncoder.encode(authDto.password());
-        this.accountRepository.save(new Account("credential", hashedPassword, user.getId()));
-        var auth=this.authenticate(authDto.email(),authDto.password());
-        this.createSession(auth,request);
+        Account account = this.accountRepository.save(new Account("credential", hashedPassword, user.getId(), null));
+        user.getAccounts().add(account);
+
+        var auth = this.authenticate(authDto.email(), authDto.password());
+        this.createSession(auth, request);
         return user;
     }
 
-    Map<String,String> login(LoginDto loginDto, HttpServletRequest request) {
-      var auth=this.authenticate(loginDto.email(),loginDto.password());
-      this.createSession(auth,request);
-      return  Map.of("message","user logged in");
+    Map<String, String> login(LoginDto loginDto, HttpServletRequest request) {
+        var auth = this.authenticate(loginDto.email(), loginDto.password());
+        this.createSession(auth, request);
+        return Map.of("message", "user logged in");
     }
 
     private void createSession(Authentication authentication, HttpServletRequest request) {
@@ -65,5 +68,18 @@ class AuthService {
         return authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(email, password)
         );
+    }
+
+    User session(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "not authenticated");
+        }
+
+        return this.userRepository.findByEmail(authentication.getName()).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "user not found"));
+    }
+    void logout(HttpServletRequest request){
+        HttpSession session=request.getSession();
+        if (session !=null)session.invalidate();
+        SecurityContextHolder.clearContext();
     }
 }

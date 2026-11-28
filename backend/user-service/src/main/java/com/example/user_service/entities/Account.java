@@ -1,10 +1,10 @@
 package com.example.user_service.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 import java.util.UUID;
@@ -21,17 +21,21 @@ public class Account {
     @Setter
     private String provider;
 
+
+    @Column(name = "user_id",nullable = false)
     private UUID userId;
 
+
+    @JsonIgnore
     private String password;
 
     private  String accountId;
 
-    public Account(String provider, String password, UUID userId,String accountId) {
+    public Account(String provider, String password, UUID userId, String accountId) {
         this.provider = provider;
         this.password = password;
         this.userId = userId;
-        this.accountId=accountId;
+        this.accountId = accountId;
     }
 
 }

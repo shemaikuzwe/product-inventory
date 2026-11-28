@@ -22,7 +22,10 @@ class UserDetailService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         User user = this.userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found"));
-        Account account=user.getAccounts().stream().filter(acc->acc.getProvider()=="credential").toList().getFirst();
+        Account account = user.getAccounts().stream()
+                .filter(acc -> "credential".equals(acc.getProvider()))
+                .findFirst()
+                .orElseThrow(() -> new UsernameNotFoundException("credential account not found"));
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(account.getPassword())

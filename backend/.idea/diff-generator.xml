@@ -3,5 +3,9 @@
   <component name="DiffGenerationConfig">
     <option name="snapshotDb" value="false" />
     <option name="snapshotModelValue" value="product-service:product-service" />
+    <option name="sourceDbValue" value="c4824cfc-42d9-49fc-b678-7586c71d3a4e" />
+    <option name="sourceDiffType" value="DB" />
+    <option name="sourceModelValue" value="product-service:product-service" />
+    <option name="targetDbValue" value="c4824cfc-42d9-49fc-b678-7586c71d3a4e" />
   </component>
 </project>

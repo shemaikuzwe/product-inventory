@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -35,10 +36,8 @@ public class User {
     @Setter
     private  String image;
 
-    @OneToMany(cascade = {CascadeType.ALL})
-    @JoinColumn(name = "user_id")
-    private List<Account> accounts;
-
+    @OneToMany(mappedBy = "userId", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.LAZY)
+    private List<Account> accounts = new ArrayList<>();
     @CreationTimestamp
     private Instant createdAt;
 
