@@ -1,9 +1,11 @@
 package com.example.product_service.product;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -15,14 +17,23 @@ class ProductController {
     }
 
     @GetMapping()
-    List<Product> findAll() {
-        return this.productService.findALl();
+    PaginationResponse<Product> findAll(
+            @PageableDefault(size = 10,  sort = "createdAt", direction = Sort.Direction.DESC)
+            Pageable pageable,
+            @RequestParam(defaultValue = "") String search
+    ) {
+        return this.productService.findALl(pageable,search);
     }
 
     @PostMapping()
     @ResponseStatus(HttpStatus.CREATED)
     Product createProduct(@RequestBody ProductDto productDto) {
         return this.productService.createProduct(productDto);
+    }
+
+    @GetMapping("/{prodId}")
+    Product getProduct(@PathVariable UUID prodId) {
+        return this.productService.findById(prodId);
     }
 
     @PutMapping("/{prodId}")

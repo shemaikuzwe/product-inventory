@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -52,4 +54,6 @@ class Product {
 
 @Repository
 interface ProductRepository extends JpaRepository<Product, UUID> {
+    Page<Product> findByNameContainingIgnoreCase(String name, Pageable pageable);
+
 }
