@@ -5,10 +5,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 import java.util.regex.Pattern;
 
+@Component
 public class SMS {
     private final RestClient httpClient;
     private final Logger logger = LoggerFactory.getLogger(SMS.class);

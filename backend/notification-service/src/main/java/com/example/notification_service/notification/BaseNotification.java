@@ -1,6 +1,8 @@
 package com.example.notification_service.notification;
 
-public  interface  BaseNotification{
- <T> boolean  sendNotification(T data);
+import com.example.notification_service.notification.dtos.BaseNotificationDto;
+
+public interface BaseNotification {
+    boolean sendWelcomeNotification(BaseNotificationDto data);
 
 }

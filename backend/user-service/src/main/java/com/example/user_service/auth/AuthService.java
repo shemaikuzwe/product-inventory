@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,6 +32,8 @@ class AuthService {
     private final AccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private  final RabbitTemplate rabbitTemplate;
+
 
     @Transactional
     User signup(AuthDto authDto, HttpServletRequest request) {
@@ -43,6 +46,7 @@ class AuthService {
 
         var auth = this.authenticate(authDto.email(), authDto.password());
         this.createSession(auth, request);
+        this.rabbitTemplate.convertAndSend("notifications",user.getName());
         return user;
     }
 
