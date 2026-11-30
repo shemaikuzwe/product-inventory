@@ -32,7 +32,7 @@ class AuthService {
     private final AccountRepository accountRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
-    private  final RabbitTemplate rabbitTemplate;
+    private final RabbitTemplate rabbitTemplate;
 
 
     @Transactional
@@ -46,7 +46,7 @@ class AuthService {
 
         var auth = this.authenticate(authDto.email(), authDto.password());
         this.createSession(auth, request);
-        this.rabbitTemplate.convertAndSend("notifications",user.getName());
+        this.rabbitTemplate.convertAndSend("notifications", "sendWelcomeNotification", user.getName());
         return user;
     }
 
@@ -81,9 +81,10 @@ class AuthService {
 
         return this.userRepository.findByEmail(authentication.getName()).orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "user not found"));
     }
-    void logout(HttpServletRequest request){
-        HttpSession session=request.getSession();
-        if (session !=null)session.invalidate();
+
+    void logout(HttpServletRequest request) {
+        HttpSession session = request.getSession();
+        if (session != null) session.invalidate();
         SecurityContextHolder.clearContext();
     }
 }
