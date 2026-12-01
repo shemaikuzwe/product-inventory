@@ -11,3 +11,10 @@ record LoginDto(
         String email,
         String password
 ){}
+
+
+record NotificationDto(
+        String to,
+        String name
+) {
+}

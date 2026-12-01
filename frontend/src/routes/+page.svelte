@@ -1,22 +1,24 @@
-Products
-
-<!-- <script lang="ts">
+<script lang="ts">
+  import { fetcher } from '#lib/fetcher.ts';
+    import type { PaginationResponse, Product } from '#lib/types/index.ts';
   import { createQuery } from '@tanstack/svelte-query'
 
-  const query = createQuery(() => ({
+  const query = createQuery<PaginationResponse<Product>>(() => ({
     queryKey: ['products'],
-    queryFn: () => fetchTodos(),
+    queryFn: () => {
+      return fetcher("/products");
+    }
   }))
 </script>
 
 <div>
   {#if query.isPending}
-    <p>Loading...</p>
+  <p>Loading ...</p>
   {:else if query.isError}
-    <p>Error: {query.error.message}</p>
+  <p>Error: {query.error.message}</p>
   {:else if query.isSuccess}
-    {#each query.data as todo}
-      <p>{product.name}</p>
-    {/each}
+  <!-- {#each  query.data as product }
+      <p>{}</p>
+  {/each} -->
   {/if}
-</div> -->
+  </div>

@@ -20,9 +20,10 @@ class Mailer {
         MimeMessage message=mailSender.createMimeMessage();
         MimeMessageHelper helper=new MimeMessageHelper(message,true,"UTF-8");
         helper.setTo(to);
-//        helper.setFrom("test@example.com");
+        helper.setSubject(subject);
+        helper.setFrom("test@example.com");
         helper.setText(html);
-        if(file.isPresent()){
+        if(file !=null && file.isPresent()){
             helper.addAttachment(file.get().getName(),file.get());
         }
         mailSender.send(message);

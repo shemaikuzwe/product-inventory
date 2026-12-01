@@ -46,8 +46,9 @@ class AuthService {
 
         var auth = this.authenticate(authDto.email(), authDto.password());
         this.createSession(auth, request);
-        this.rabbitTemplate.convertAndSend("notifications", "sendWelcomeNotification", user.getName());
+        this.rabbitTemplate.convertAndSend("notifications", "sendWelcomeNotification", new NotificationDto(user.getEmail(), user.getName()));
         return user;
+
     }
 
     Map<String, String> login(LoginDto loginDto, HttpServletRequest request) {

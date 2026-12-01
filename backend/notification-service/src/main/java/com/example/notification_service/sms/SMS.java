@@ -78,10 +78,3 @@ record MessageRecipient(
 ) {
 }
 
-@ConfigurationProperties(prefix = "spring.app.sms")
-record SmsConfig(
-        String baseUrl,
-        String token,
-        String senderId
-) {
-}
