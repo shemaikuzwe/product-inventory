@@ -2,15 +2,22 @@
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
-    import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
+	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
+	import { Toaster } from '#lib/components/ui/sonner/index.ts';
+	import { ModeWatcher } from 'mode-watcher';
 
 	let { children }: LayoutProps = $props();
-	const client=new QueryClient();
+	const client = new QueryClient();
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
-<QueryClientProvider client={client} > 
-    {@render children()}
+
+<ModeWatcher defaultMode="system" disableTransitions={true} />
+
+<QueryClientProvider {client}>
+	{@render children()}
 </QueryClientProvider>
+
+<Toaster />

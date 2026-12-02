@@ -47,6 +47,7 @@ class ProductService {
         return product;
     }
 
+    @Transactional
     Product updateQtyInStock(UpdateQuantityDto updateQuantityDto) {
         Product product = this.findById(updateQuantityDto.prodId());
         product.setQtyInStock(updateQuantityDto.quantity());
