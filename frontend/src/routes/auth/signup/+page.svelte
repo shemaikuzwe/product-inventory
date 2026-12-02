@@ -47,6 +47,10 @@
 		signup.mutate();
 	}
 </script>
+<svelte:head>
+    <title>SignUp</title>
+    <meta name="description" content="Get started create your account" />
+</svelte:head>
 
 <div class="flex min-h-svh items-center justify-center px-4">
 	<div class="w-full max-w-sm">

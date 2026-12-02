@@ -22,7 +22,7 @@ class Mailer {
         helper.setTo(to);
         helper.setSubject(subject);
         helper.setFrom("test@example.com");
-        helper.setText(html);
+        helper.setText(html, true);
         if(file !=null && file.isPresent()){
             helper.addAttachment(file.get().getName(),file.get());
         }

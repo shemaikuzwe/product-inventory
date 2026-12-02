@@ -46,7 +46,10 @@
 		login.mutate();
 	}
 </script>
-
+<svelte:head>
+    <title>Login</title>
+    <meta name="description" content="Login to access your account" />
+</svelte:head>
 <div class="flex min-h-svh items-center justify-center px-4">
 	<div class="w-full max-w-sm">
 		<div class="mb-6 text-center">

@@ -27,7 +27,7 @@ public class MailerService implements BaseNotification {
         context.setVariable("name", notificationDto.name());
         String html = this.templateEngine.process("welcome", context);
         try {
-            this.mailer.sendEMail(notificationDto.name(), "Welcome to ecommerce", html, null);
+            this.mailer.sendEMail(notificationDto.to(), "Welcome to ecommerce", html, java.util.Optional.empty());
             return true;
         } catch (MessagingException e) {
             log.error("Error sending email {}", e.getMessage());

@@ -11,6 +11,8 @@
 </script>
 
 <svelte:head>
+    <title>Products</title>
+    <meta name="description" content="manage your products with ease"/>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 

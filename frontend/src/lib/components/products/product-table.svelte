@@ -8,7 +8,6 @@
 	import { Skeleton } from '#lib/components/ui/skeleton/index.ts';
 	import { formatDate, formatRwf } from '#lib/index.ts';
 	import type { Product } from '#lib/types/index.ts';
-
 	let {
 		products,
 		loading,
